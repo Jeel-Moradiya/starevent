@@ -1,0 +1,85 @@
+
+
+{% load static %}
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Message</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{% static 'assets/css/style.css' %}" rel="stylesheet">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      background-color: #1a1a1a;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      background: #2e2e2e;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+    label {
+      font-weight: bold;
+    }
+    .btn {
+      background: #007bff;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align: center;">Update Message</h2>
+  {% comment %} <form method="POST">
+    {% csrf_token %}
+    <label>Username</label>
+    <input type="text" name="username" value="{{ updateddata.name }}" required>
+    
+ 
+    <label>Email</label>
+    <input type="email" name="email" value="{{ updateddata.email }}" required>
+
+    <label>Password</label>
+    <textarea name="password" rows="5" required>{{ updateddata.massage }}</textarea>
+
+    <button type="submit" class="btn">Update</button>
+  </form> {% endcomment %}
+<form method="POST">
+  {% csrf_token %}
+  <label>Username:</label>
+  <input type="text" name="username" value="{{ updateddata.username }}" required>
+
+  <label>Email:</label>
+  <input type="email" name="email" value="{{ updateddata.email }}" required>
+
+  <label>New Password (leave blank to keep current):</label>
+  <input type="password" name="password1">
+
+  <button type="submit">Update</button>
+</form>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-success">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+
+</body>
+</html>

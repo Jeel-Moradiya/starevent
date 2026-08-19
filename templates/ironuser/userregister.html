@@ -1,0 +1,139 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Ion Plus Labs</title>{% endcomment %}
+     {% include "irondecine/header.html"%}
+  <style>
+   
+
+ 
+
+    .register-container {
+      background-color: #2a2a40;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f8f8f8;
+    }
+
+    .register-container label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      text-align: left;
+      padding-left:10px;
+    }
+
+    .register-container input {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: #3a3a50;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .register-container input:focus {
+      outline: none;
+      border-color: #007bff;
+      background-color: #444;
+    }
+
+    .register-container button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .register-container button:hover {
+      background-color: #0056b3;
+    }
+
+    .register-container .login-link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .register-container .login-link a {
+      color: #00aaff;
+      text-decoration: none;
+    }
+
+    .register-container .login-link a:hover {
+      text-decoration: underline;
+    }
+    ul.messages {
+    list-style: none;
+    padding: 10px;
+}
+.messages li.success {
+    color: green;
+}
+.messages li.error {
+    color: red;
+}
+.messages li.info {
+    color: darlblue;
+}
+
+  </style>
+{% comment %} </head>
+<body> {% endcomment %}
+<center> <br>
+  <div class="register-container">
+    <h2>Create Account</h2>
+    <center>
+   {% if messages %}
+   <div class="alert alert-danger" role="alert">
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+</center>
+    <form action="#" method="POST">
+      {% csrf_token %} 
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password1">Password</label>
+      <input type="password" id="password1" name="password1" required>
+
+      <label for="password2">Confirm Password</label>
+      <input type="password" id="password2" name="password2" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="/userlogin/">Login here</a>
+    </div>
+  </div>
+</center><br>
+{% comment %} </body>
+</html> {% endcomment %}
+{% include "irondecine/footer.html"%}

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title> Admin</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/mdi/css/materialdesignicons.min.css'%}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/css/vendor.bundle.base.css'%}">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/jvectormap/jquery-jvectormap.css'%}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/flag-icon-css/css/flag-icon.min.css'%}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/owl-carousel-2/owl.carousel.min.css'%}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/owl-carousel-2/owl.theme.default.min.css'%}">
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css'%}">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="{% static 'assets/images/starevent3.png'%}" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <!-- partial:partials/_sidebar.html -->
+      <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+          <a class="sidebar-brand brand-logo" href="{% url 'admindashbord' %}">Star Events</a>
+          <a class="sidebar-brand brand-logo-mini" href="index.html"><img src="{% static 'assets/images/logo-mini.svg'%}" alt="logo" /></a>
+        </div>
+        <ul class="nav">
+          <li class="nav-item profile">
+            <div class="profile-desc">
+              <div class="profile-pic">
+                <div class="count-indicator">
+                  <img class="img-xs rounded-circle " src="{% static 'assets/images/faces/jeel.jpg'%}" alt="">
+                  <span class="count bg-success"></span>
+                </div>
+                <div class="profile-name">
+                  <h5 class="mb-0 font-weight-normal">{{user.username}}</h5>
+                  
+                </div>
+              </div>
+              <a href="#" id="profile-dropdown" data-toggle="dropdown"><i class="mdi mdi-dots-vertical"></i></a>
+              <div class="dropdown-menu dropdown-menu-right sidebar-dropdown preview-list" aria-labelledby="profile-dropdown">
+               
+           
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-category">
+            <span class="nav-link">Navigation</span>
+          </li>
+ 
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'admindashbord' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'countactusdata' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Countact us</span>
+            </a>
+          </li>
+
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'userregisterdata' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Register User</span>
+            </a>
+          </li>
+
+
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'adminevent' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Add Event</span>
+            </a>
+          </li>
+
+
+
+           <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'adminbooking' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Booking</span>
+            </a>
+          </li>
+
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'adminservice' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Service</span>
+            </a>
+          </li>
+
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'admingallery' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Gallery</span>
+            </a>
+          </li>
+
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'adminartis' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Artist</span>
+            </a>
+          </li>
+
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'adminhomeevent' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">Add Home/Legacy Event</span>
+            </a>
+          </li>
+          
+          <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'admineventimage'%}">
+              <span class="menu-icon">
+               <i class="mdi mdi-speedometer"></i>
+              </span>
+              <span class="menu-title">EventImage</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <!-- partial -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- partial:partials/_navbar.html -->
+        <nav class="navbar p-0 fixed-top d-flex flex-row">
+          <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+            <a class="navbar-brand brand-logo-mini" href="index.html"><img src="{% static 'assets/images/logo-mini.svg'%}" alt="logo" /></a>
+          </div>
+          <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
+            <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+              <span class="mdi mdi-menu"></span>
+            </button>
+          
+            <ul class="navbar-nav navbar-nav-right">
+            
+              {% comment %} <li class="nav-item nav-settings d-none d-lg-block">
+                <a class="nav-link" href="{% url 'adminregister' %}">register
+                 
+                </a>
+              </li>
+              
+            <li class="nav-item nav-settings d-none d-lg-block">{{user.username}}
+                <a class="nav-link" href="{% url 'adminlogin' %}">login
+                 
+                </a>
+              </li>
+
+
+                 <li class="nav-item nav-settings d-none d-lg-block">
+                <a class="nav-link" href="{% url 'adminlogout' %}">logout
+                 
+                </a>
+              </li> {% endcomment %}
+
+
+{% comment %} 
+              <li class="nav-item dropdown border-left">
+                <a class="nav-link count-indicator dropdown-toggle" id="messageDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
+                  <i class="mdi mdi-email"></i>
+                  <span class="count bg-success"></span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
+                  <h6 class="p-3 mb-0">Messages</h6>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item">
+                    <div class="preview-thumbnail">
+                      <img src="{% static 'assets/images/faces/jeel.jpg'%}" alt="image" class="rounded-circle profile-pic">
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject ellipsis mb-1">jeel send you a message</p>
+                      <p class="text-muted mb-0"> 1 Minutes ago </p>
+                    </div>
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item">
+                    <div class="preview-thumbnail">
+                      <img src="{% static 'assets/images/faces/face2.jpg'%}" alt="image" class="rounded-circle profile-pic">
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject ellipsis mb-1">armik send you a message</p>
+                      <p class="text-muted mb-0"> 15 Minutes ago </p>
+                    </div>
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item">
+                    <div class="preview-thumbnail">
+                      <img src="{% static 'assets/images/faces/face4.jpg'%}" alt="image" class="rounded-circle profile-pic">
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject ellipsis mb-1">dhruv picture updated</p>
+                      <p class="text-muted mb-0"> 18 Minutes ago </p>
+                    </div>
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <p class="p-3 mb-0 text-center">4 new messages</p>
+                </div>
+              </li>
+              <li class="nav-item dropdown border-left">
+                <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-toggle="dropdown">
+                  <i class="mdi mdi-bell"></i>
+                  <span class="count bg-danger"></span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
+                  <h6 class="p-3 mb-0">Notifications</h6>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item">
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon bg-dark rounded-circle">
+                        <i class="mdi mdi-calendar text-success"></i>
+                      </div>
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject mb-1">Event today</p>
+                      <p class="text-muted ellipsis mb-0"> Just a reminder that you have an event today </p>
+                    </div>
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item">
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon bg-dark rounded-circle">
+                        <i class="mdi mdi-settings text-danger"></i>
+                      </div>
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject mb-1">Settings</p>
+                      <p class="text-muted ellipsis mb-0"> Update dashboard </p>
+                    </div>
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item">
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon bg-dark rounded-circle">
+                        <i class="mdi mdi-link-variant text-warning"></i>
+                      </div>
+                    </div>
+                    <div class="preview-item-content">
+                      <p class="preview-subject mb-1">Launch Admin</p>
+                      <p class="text-muted ellipsis mb-0"> New admin wow! </p>
+                    </div>
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <p class="p-3 mb-0 text-center">See all notifications</p>
+                </div>
+              </li> {% endcomment %}
+               <li class="nav-item dropdown">
+                <a class="nav-link" id="profileDropdown" href="#" data-toggle="dropdown">
+                  <div class="navbar-profile">
+                    <img class="img-xs rounded-circle" src="{% static 'assets/images/faces/jeel.jpg'%}" alt="">
+                    <p class="mb-0 d-none d-sm-block navbar-profile-name">{{ user.username }}</p>
+                    <i class="mdi mdi-menu-down d-none d-sm-block"></i>
+                  </div>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="profileDropdown">
+                  {% comment %} <h6 class="p-3 mb-0">Profile</h6>
+                  <div class="dropdown-divider"></div>
+               
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item" href="/admin/logout">
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon bg-dark rounded-circle">
+                        <i class="mdi mdi-logout text-danger"></i>
+                      </div>
+                    </div> 
+                    <div class="preview-item-content">
+                      <p class="preview-subject mb-1">{% if user.is_authenticated and user.is_staff %}
+  <a href="{% url 'adminlogout' %}"> </a>
+{% endif %}</p>
+                    </div>
+                  </a> {% endcomment %}
+                     <div class="dropdown-divider"></div>
+                  <a class="dropdown-item preview-item" href="{% url 'adminlogout' %}">
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon bg-dark rounded-circle">
+                        <i class="mdi mdi-logout text-danger"></i>
+                      </div>
+                    </div> 
+                   
+                  </a>
+              </li> 
+            <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+              <span class="mdi mdi-format-line-spacing"></span>
+            </button>
+          </div>
+        </nav>
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="row">
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card corona-gradient-card">
+                  <div class="card-body py-0 px-0 px-sm-3">
+                    <div class="row align-items-center">
+ 
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+   
+       
+    
+
+</form> 
+    <!-- plugins:js -->
+    <script src="{% static 'assets/vendors/js/vendor.bundle.base.js'%}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="{% static 'assets/vendors/chart.js/Chart.min.js'%}"></script>
+    <script src="{% static 'assets/vendors/progressbar.js/progressbar.min.js'%}"></script>
+    <script src="{% static 'assets/vendors/jvectormap/jquery-jvectormap.min.js'%}"></script>
+    <script src="{% static 'assets/vendors/jvectormap/jquery-jvectormap-world-mill-en.js'%}"></script>
+    <script src="{% static 'assets/vendors/owl-carousel-2/owl.carousel.min.js'%}"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="{% static 'assets/js/off-canvas.js'%}"></script>
+    <script src="{% static 'assets/js/hoverable-collapse.js'%}"></script>
+    <script src="{% static 'assets/js/misc.js'%}"></script>
+    <script src="{% static 'assets/js/settings.js'%}"></script>
+    <script src="{% static 'assets/js/todolist.js'%}"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="{% static 'assets/js/dashboard.js'%}"></script>
+
+{% comment %} 
+ <form>
+ 
+  <a href="{% url 'addservice' %}">
+  Add Service</a>
+</form> {% endcomment %}
+<center><h2><strong>GALLERY</strong></h2></center>
+
+<form>
+  <button type="button" onclick="window.location.href='{% url 'addgallery' %}'">
+    Add Gallery
+  </button>
+</form>
+
+
+
+
+{% comment %} <form method="GET" action="{% url 'countactusdata' %}">
+ <div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <td>No:</td>
+        <td>ID:</td>
+        <td>USERNAME:</td>
+        <td>EMAIL:</td>
+        <td>PASSWORD:</td>
+        <td>UPDATE:</td>
+        <td>DELETE:</td>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in jeell %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.id }}</td>
+        <td>{{ i.username }}</td>
+        <td>{{ i.email }}</td>
+        <td>{{ i.password }}</td>
+        <td><a class="btn btn-warning" href="/update/{{ i.id }}/">Update</a></td>
+        <td><a class="btn btn-danger" href="/delete/{{ i.id }}/">Delete</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<center>
+  <nav class="d-flex justify-content-center mt-4" >
+    <ul class="pagination">
+      {% if jeell.has_previous %}
+      <li class="page-item ">
+        <a class="page-link" href="/userregisterdata/?page={{ jeell.previous_page_number }}">Previous</a>
+      </li>
+        {% endif %}
+    {% for num in jeell.paginator.page_range %}
+    {% if jeell.number == num %}
+      <li class="page-item active" aria-current="page">
+        <a class="page-link" href="/userregisterdata/?page={{num}}">{{num}}</a>
+      </li>
+      {% else %}
+      <li class="page-item"><a class="page-link" href="/userregisterdata/?page={{ num }}">{{num}}</a></li>
+      {% endif %}
+      {% endfor %}
+      {% if jeell.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="/userregisterdata/?page={{jeell.next_page_number}}">Next</a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  </body>
+<style>
+ 
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ✅ Make table scrollable */
+.table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* Table style */
+table {
+  width: 100%;
+  min-width: 900px;  /* force scroll if small screen */
+  border-collapse: collapse;
+  margin-top: 20px;
+  color: #fff;
+}
+
+thead {
+  background-color: #343a40;
+  color: #fff;
+}
+
+table, th, td {
+  border: 1px solid #555;
+}
+
+td, th {
+  padding: 12px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #1e1e1e;
+}
+
+tr:hover {
+  background-color: #2c2c2c;
+}
+
+a.btn {
+  padding: 6px 12px;
+  text-decoration: none;
+  color: white;
+  border-radius: 5px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+a.btn-warning {
+  background-color: #f0ad4e;
+}
+
+a.btn-danger {
+  background-color: rgb(203, 101, 97);
+}
+
+a.btn-warning:hover {
+  background-color: rgb(241, 143, 4);
+}
+
+a.btn-danger:hover {
+  background-color: rgb(232, 8, 0);
+}
+
+/* ✅ Optional: scale text smaller on very small screens */
+@media (max-width: 600px) {
+  table {
+    font-size: 12px;
+  }
+
+  a.btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+ {% endcomment %}
+
+
+{% if messages %}
+   <div class="alert alert-danger" role="alert">
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% comment %} <form method="GET" action="{% url 'admingallery' %}">
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <td>No:</td>
+          <td>ID:</td>
+          
+          <td>Image</td>
+          <td>Update</td>
+          <td>Delete</td>
+        </tr>
+      </thead>
+      <tbody>
+       
+        {% for i in jeel %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.id }}</td>
+          
+          <td>
+            {% if i.image %}
+              <img src="{{ i.image.url }}" alt="Service Image" style="width: 80px; height: auto; border-radius: 5px;" />
+            {% else %}
+              No image
+            {% endif %}
+          </td>
+          <td><a class="btn btn-warning" href="/updategallery/{{ i.id }}/">Update</a></td>
+          <td><a class="btn btn-danger" href="/deletegallery/{{ i.id }}/" onclick="return confirm('Are you sure you want to delete ?');">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+ <center>
+  <nav class="d-flex justify-content-center mt-4" >
+    <ul class="pagination">
+      {% if jeel.has_previous %}
+      <li class="page-item ">
+        <a class="page-link" href="/adminservice/?page={{ jeel.previous_page_number }}">Previous</a>
+      </li>
+        {% endif %}
+    {% for num in jeel.paginator.page_range %}
+    {% if jeel.number == num %}
+      <li class="page-item active" aria-current="page">
+        <a class="page-link" href="/adminservice/?page={{num}}">{{num}}</a>
+      </li>
+      {% else %}
+      <li class="page-item"><a class="page-link" href="/adminservice/?page={{ num }}">{{num}}</a></li>
+      {% endif %}
+      {% endfor %}
+      {% if jeel.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="/adminservice/?page={{jeel.next_page_number}}">Next</a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav></center>
+</form> {% endcomment %}
+<form method="GET" action="{% url 'admingallery' %}">
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <td>No:</td>
+          <td>ID:</td>
+          <td>Title</td>
+          <td>Image</td>
+          <td>Update</td>
+          <td>Delete</td>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in jeel %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.id }}</td>
+          <td>{{ i.title }}</td>
+          <td>
+            {% if i.image %}
+              <img src="{{ i.image.url }}" alt="Service Image" style="width: 80px; height: auto; border-radius: 5px;" />
+            {% else %}
+              No image
+            {% endif %}
+          </td>
+          <td><a class="btn btn-warning" href="/updategallery/{{ i.id }}/">Update</a></td>
+          <td><a class="btn btn-danger" href="/deletegallery/{{ i.id }}/" onclick="return confirm('Are you sure you want to delete ?');">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="d-flex justify-content-center mt-4">
+    <ul class="pagination">
+      {% if jeel.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="/admingallery/?page={{ jeel.previous_page_number }}">Previous</a>
+      </li>
+      {% endif %}
+
+      {% for num in jeel.paginator.page_range %}
+      <li class="page-item {% if jeel.number == num %}active{% endif %}">
+        <a class="page-link" href="/admingallery/?page={{ num }}">{{ num }}</a>
+      </li>
+      {% endfor %}
+
+      {% if jeel.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="/admingallery/?page={{ jeel.next_page_number }}">Next</a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+</form>
+
+<style>
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  margin-top: 20px;
+  color: #fff;
+}
+
+thead {
+  background-color: #343a40;
+  color: #fff;
+}
+
+table, th, td {
+  border: 1px solid #555;
+}
+
+td, th {
+  padding: 12px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #1e1e1e;
+}
+
+tr:hover {
+  background-color: #2c2c2c;
+}
+.success {
+  color: #4caf50;
+  margin-bottom: 10px;
+}
+.error {
+  color: #f44336;
+  margin-bottom: 10px;
+}
+a.btn {
+  padding: 6px 12px;
+  text-decoration: none;
+  color: white;
+  border-radius: 5px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+a.btn-warning {
+  background-color: #f0ad4e;
+}
+
+a.btn-danger {
+  background-color: rgb(203, 101, 97);
+}
+
+a.btn-warning:hover {
+  background-color: rgb(241, 143, 4);
+}
+
+a.btn-danger:hover {
+  background-color: rgb(232, 8, 0);
+}
+
+@media (max-width: 600px) {
+  table {
+    font-size: 12px;
+  }
+  a.btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+</style>
+
+</html>
+

@@ -1,0 +1,101 @@
+  {% load static %}
+  {% comment %}<!DOCTYPE html>
+<html>
+<head>
+ <meta charset="UTF-8">
+  <title>Your Ticket</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+  <div style="max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px;">
+    <h2>🎉 Hello {{ booking.name }},</h2>
+    <p>Thank you for booking <strong>{{ booking.event.title }}</strong>!</p>
+
+    <h3>📝 Booking Details:</h3>
+    <ul style="line-height: 1.6;">
+      <li><strong>Booking ID:</strong> {{ booking.id }}</li>
+      <li><strong>Name:</strong> {{ booking.name }}</li>
+      <li><strong>Email:</strong> {{ booking.email }}</li>
+      <li><strong>Phone:</strong> {{ booking.phone }}</li>
+      <li><strong>Tickets:</strong> {{ booking.number_of_tickets }}</li>
+      <li><strong>Message:</strong> {{ booking.message|default:"-" }}</li>
+      <li><strong>Status:</strong> {{ booking.status|title }}</li>
+      <li><strong>Booked At:</strong> {{ booking.booked_at }}</li>
+    </ul>
+    <h3>📍 Event Info:</h3>
+     <ul style="line-height: 1.6;">
+    <p><strong>Event Date:</strong> {{ booking.event.date }}</p>
+    <p><strong>Location:</strong> {{ booking.event.location }}</p>
+    <p><strong>Tickets:</strong> {{ booking.number_of_tickets }}</p>
+     </ul>
+    <h3>🎟 Your QR Ticket</h3>
+    <img src="cid:qr_code" alt="QR Code" style="width:200px; height:200px;"> {% endcomment %}
+
+    {% comment %} <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" style="width:200px;height:200px;"/> {% endcomment %}
+
+    {% comment %} <p>Show this QR code at the entry.</p>
+
+    <p style="margin-top: 30px;">See you there!<br>Star Event Manager</p>
+  </div>
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your Ticket</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+  <div style="max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px;">
+    <h2>🎉 Hello {{ booking.name }},</h2>
+    <p>Thank you for booking <strong>{{ booking.event.title }}</strong>!</p>
+
+    <h3>📝 Booking Details:</h3>
+    <ul style="line-height: 1.6;">
+      <li><strong>Booking ID:</strong> {{ booking.id }}</li>
+      <li><strong>Name:</strong> {{ booking.name }}</li>
+      <li><strong>Email:</strong> {{ booking.email }}</li>
+      <li><strong>Phone:</strong> {{ booking.phone }}</li>
+      <li><strong>Tickets:</strong> {{ booking.number_of_tickets }}</li>
+      <li><strong>Price per Ticket:</strong> ₹{{ booking.event.price }}</li>
+       <li><strong>Total Price:</strong> {{ total_price }}</li>
+      <li><strong>Message:</strong> {{ booking.message|default:"-" }}</li>
+      <li><strong>Status:</strong> {{ booking.status|title }}</li>
+      <li><strong>Booked At:</strong> {{ booking.booked_at }}</li>
+      
+      
+    </ul>
+
+    <h3>📍 Event Info:</h3>
+    <ul style="line-height: 1.6;">
+      <li><strong>Event Date:</strong> {{ booking.event.date }}</li>
+      <li><strong>Location:</strong> {{ booking.event.location }}</li>
+      <li><strong>Tickets:</strong> {{ booking.number_of_tickets }}</li>
+    </ul>
+
+    <!-- QR Ticket -->
+    <h3>🎟 Your QR Ticket</h3>
+    <img src="cid:qr_code" alt="QR Code" style="width:200px; height:200px;">
+    <p>Show this QR code at the entry.</p>
+
+    <!-- Payment Info -->
+   
+    {% comment %} <h3>💳 Payment Info:</h3>
+    <h4>1.Using QR Code</h4> {% endcomment %}
+    {% comment %} <img src="{% static 'assets/images/qrcode.jpg'%}" alt="QR Code" style="width:200px; height:200px;">
+    <img src="https://ionpluslabs.com/static/assets/images/qrcode.jpg" alt="QR Code" width="200">
+    <img src="https://starevent.com/static/assets/images/qrcode.jpg" alt="QR Code" width="200">
+ {% endcomment %}
+ {% comment %} <img src="cid:qrcode" alt="" style="width:150px; margin-bottom:20px;"/>
+    <h4>2 Using UPI ID</h4>
+    <h5>jeelmoradiya@sbi</h5> {% endcomment %}{% comment %} 
+       <div style="text-align:center; margin-bottom:20px;">
+      <img src="cid:profile_img" alt="Profile" style="width:100px; height:100px; border-radius:50%;">
+    </div> {% endcomment %}
+    <p style="margin-top: 30px;">See you there!<br>Star Event Manager <br><br>Founder: Jeel Moradiya <br>Operations Manager: Armik Chopada
+      <br>Event Designer: Dhruv Nasit
+
+
+</p>
+  </div>
+</body>
+</html>

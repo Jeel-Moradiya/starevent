@@ -1,0 +1,152 @@
+
+{% include "irondecine/header.html"%}
+
+
+{% load static %}
+ 
+
+
+
+   <main class="container">
+    <header class="page-header">
+      <h1>Gallery</h1>
+      <p class="subtitle">Explore images that capture the magic of our events and the innovation behind every detail.</p>
+    </header>
+
+
+
+
+
+
+
+
+
+    {% comment %} <section class="gallery-grid">
+      {% for i in jeel %}
+      {{i.title}}
+      <img src='{{ i.image.url }}' alt="Scientific lab work" />
+      
+      {% endfor %}
+    </section> {% endcomment %}
+    {% comment %} <section class="gallery-grid">
+  {% for i in jeel %}
+    <div class="gallery-card">
+      <img src="{{ i.image.url }}" alt="{{ i.title }}">
+      <p class="image-title">{{ i.title }}</p>
+    </div>
+  {% empty %}
+    <p class="text-center text-warning">No images available.</p>
+  {% endfor %}
+</section>
+
+  </main> {% endcomment %}
+
+<section class="gallery-grid">
+  {% for i in jeel %}
+    <div class="gallery-card">
+      <img src="{{ i.image.url }}" alt="{{ i.title }}">
+      {% comment %} <div class="image-title-box"> {% endcomment %}
+        <p class="image-title">{{ i.title }}</p>
+      {% comment %} </div> {% endcomment %}
+      
+    </div>
+  {% empty %}
+   
+    <p style="text-align:center; font-size: 1.2rem; color: #555; width:100%; margin-top:20px;color:red;">
+        😕 No Image found .
+      </p>
+  {% endfor %}
+</section>
+
+
+<!-- Pagination -->
+ <center>
+  <div class="pagination">
+    {% if jeel.has_previous %}
+      <a href="?page={{ jeel.previous_page_number }}">&laquo; Prev</a>
+    {% endif %}
+
+    {% for num in jeel.paginator.page_range %}
+      {% if num == jeel.number %}
+        <strong>{{ num }}</strong>
+      {% else %}
+        <a href="?page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if jeel.has_next %}
+      <a href="?page={{ jeel.next_page_number }}">Next &raquo;</a>
+    {% endif %}
+  </div>
+</center>
+
+
+
+
+
+<div class="header1" id="myHeader">
+  <h1>Star events </h1>
+  <p>Click on the buttons to change the grid view.</p><br>
+  <button class="btn1" onclick="one()">1</button>  
+ 
+  <button class="btn1" onclick="two()">2</button>
+  <button class="btn1" onclick="four()">4</button>
+</div>
+
+<div class="row"> 
+  {% for i in eventimage %}
+    <div class="column">
+      {% comment %} <img src="{{ i.image.url }}" style="width:100%;border-radius: 15px;box-shadow: 0 8px 18px rgb(94, 134, 220);"> {% endcomment %}
+    <img src="{{ i.image.url }}" style="width:100%; height:500px; object-fit:cover; border-radius: 15px; box-shadow: 0 8px 18px rgb(0, 0, 0);">
+
+    </div>
+  {% empty %}
+    <p class="text-center text-warning">No images available.</p>
+  {% endfor %}
+</div>
+<br><br>
+{% comment %} 
+<main class="container">
+  <header class="page-header text-center mb-4">
+    <h1>Gallery</h1>
+    <p class="subtitle">Explore images capturing our work and innovations.</p>
+  </header> {% endcomment %}
+
+
+
+
+  <!-- Dynamic gallery -->
+  {% comment %} <div class="row" id="galleryGrid">
+    {% for g in jeel %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item">
+      <div class="card h-100">
+        <img src="{{ g.image.url }}" class="card-img-top" alt="{{ g.title }}" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">{{ g.title }}</h5>
+          <p class="card-text text-muted" style="font-size: 0.9rem;">
+            Uploaded on {{ g.uploaded_at|date:"d M Y, h:i A" }}
+          </p>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <p class="text-center text-warning">No images available.</p>
+    </div>
+    {% endfor %}
+  </div>
+</main>
+
+<script>
+  function setGrid(cols) {
+    const items = document.querySelectorAll('.gallery-item');
+    items.forEach(item => {
+      item.className = `gallery-item mb-4 col-${12 / cols}`;
+    });
+  }
+</script> {% endcomment %}
+
+</main>
+
+
+{% include "irondecine/footer.html"%}

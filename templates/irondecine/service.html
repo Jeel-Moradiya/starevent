@@ -1,0 +1,125 @@
+
+{% include "irondecine/header.html"%}
+
+{% comment %} {% load static %}
+   <main class="container">
+    <header class="page-header">
+      <h1>Our Services</h1>
+      <p class="subtitle">Delivering expert event solutions to bring your celebrations to life.</p>
+    </header>
+     
+    <section class="services-list">
+   
+      {% for n in jeel %}
+  <article class="service-item">
+    <h3><p>{{ n.title }}</p></h3>
+    <p style="padding-top:10px;">{{ n.description }}</p>
+    {% if n.image %}
+      <img src="{{ n.image.url }}" alt="{{ n.title }}" style="max-width: 100%; height: 300px; padding-top:20px;" />
+    {% endif %}
+  </article>
+{% endfor %}
+
+
+    
+
+  </main>    {% endcomment %}
+
+
+{% load static %}
+
+<main class="container">
+  <header class="page-header" style="text-align: center; margin-bottom: 30px;">
+    <h1>Our Services</h1>
+    <p class="subtitle">Delivering expert event solutions to bring your celebrations to life.</p>
+  </header>
+
+  <!-- Scrollable container -->
+<div class="profile-eventscards">
+  {% for n in jeel %}
+    <div class="eventscard">
+      {% if n.image %}
+        <img src="{{ n.image.url }}" alt="{{ n.title }}">
+      {% endif %}
+      <div class="eventscard-content">
+        <h2>{{ n.title }}</h2>
+        <h3>Service</h3>
+        <p>{{ n.description }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+  
+{% comment %}   
+
+<main class="container">
+  <header class="page-header" style="text-align: center; margin-bottom: 30px;">
+    <h1>Our Services</h1>
+    <p class="subtitle">Delivering expert solutions to advance your scientific goals.</p>
+  </header>
+
+  <section class="services-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+    {% for n in jeel %}
+      <article class="service-item">
+
+         <label style="color: #ccc; font-weight: bold;">Service Title</label>
+        <input type="text" value="{{ n.title }}" readonly style="width: 100%; padding: 10px; background: #3a3a50; color: #fff; border: 1px solid #444; border-radius: 6px; margin-bottom: 10px; text-align:center;" />
+
+   <label style="color: #ccc; font-weight: bold;">Description</label> 
+        <textarea readonly rows="4" style="width: 100%; padding: 10px; background: #3a3a50; color: #fff; border: 1px solid #444; border-radius: 6px; text-align:center;">{{ n.description }}</textarea>
+
+        {% if n.image %}
+        <img src="{{ n.image.url }}" alt="{{ n.title }}" 
+     style="width: 100%; height: 200px; object-fit: cover; margin-top: 15px; border-radius: 8px;" />
+   
+       
+        {% endif %}
+      </article>
+    {% empty %}
+    <center>  <p style="grid-column: 1/-1; color: orange;">No services available at the moment.</p></center>
+    {% endfor %}
+  </section>
+</main> {% endcomment %}
+
+
+
+<!-- Pagination -->
+ <center>
+  <div class="pagination">
+    {% if jeel.has_previous %}
+      <a href="?page={{ jeel.previous_page_number }}">&laquo; Prev</a>
+    {% endif %}
+
+    {% for num in jeel.paginator.page_range %}
+      {% if num == jeel.number %}
+        <strong>{{ num }}</strong>
+      {% else %}
+        <a href="?page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if jeel.has_next %}
+      <a href="?page={{ jeel.next_page_number }}">Next &raquo;</a>
+    {% endif %}
+  </div>
+</center>
+
+
+
+<br><br>
+ {% include "irondecine/footer.html"%} 

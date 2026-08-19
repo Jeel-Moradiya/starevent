@@ -1,0 +1,147 @@
+{% include 'irondecine/header.html' %}
+
+<br><h2 style="text-align:center;">My Bookings</h2> <br>
+
+<div class="profile-eventscards">
+  {% for booking in bookings %}
+    <div class="eventscard">
+      <img src="{{ booking.event.image.url }}" alt="{{ booking.event.title }}">
+      <div class="eventscard-content">
+        
+        <!-- Event Title -->
+        <h2 style="font-size: 1.9rem; color: #00c2ff; margin-bottom: 8px; font-weight: 700;">
+          {{ booking.event.title }}
+        </h2>
+
+        <!-- Location & Date -->
+        <h3 style="font-size: 1.4rem; color: #89a4eaff; margin-bottom: 12px; font-weight: 500;">
+          {{ booking.event.location }} | {{ booking.event.date }}
+        </h3>
+
+        <!-- Tickets -->
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Tickets:</strong> {{ booking.number_of_tickets }}
+        </p>
+
+        <!-- Price per Ticket -->
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Price per Ticket:</strong> ₹{{ booking.event.price }}
+        </p>
+
+        <!-- Total Price -->
+        {% comment %} <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Total:</strong> ₹{{ booking.event.price|floatformat:2|add:0|mul:booking.number_of_tickets }}
+        </p> {% endcomment %}
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+  <strong style="color: #00c2ff;">Total:</strong> ₹{{ booking.total_price }}
+</p>
+
+
+        <!-- Payment Method -->
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Payment Method:</strong> {{ booking.get_payment_method_display }}
+        </p>
+
+        <!-- Payment Status -->
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Payment Status:</strong> {{ booking.payment_status|title }}
+        </p>
+
+        <!-- Booking Status -->
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Booking Status:</strong> {{ booking.status|title }}
+        </p>
+
+        <!-- Booked Date -->
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Booked at:</strong> {{ booking.booked_at|date:"d M Y, h:i A" }}
+        </p>
+
+        <!-- Contact Info -->
+        {% comment %} <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">
+            User Contact:</strong><br> Name: {{ booking.name }} Phone No: ({{ booking.phone }}) <br>
+          <small style="color:#ccc;"> Email:{{ booking.email }}</small>
+        </p> {% endcomment %}
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;"> 
+  <strong style="color: #00c2ff;">User Contact:</strong><br>
+  Name: {{ booking.name }} <br>
+  Phone: {{ booking.phone }} <br>
+  <small style="color:#ccc;">Email: {{ booking.email }}</small>
+</p>
+  
+
+      </div>
+    </div>
+  {% empty %}
+    <p style="text-align:center; font-size: 1.2rem; color: red; margin-top:20px;">
+      😕 Sorry, No Booking found.
+    </p>
+  {% endfor %}
+</div>
+
+
+{% comment %} <div class="profile-eventscards">
+  {% for booking in bookings %}
+    <div class="eventscard">
+      <img src="{{ booking.event.image.url }}" alt="{{ booking.event.title }}">
+      <div class="eventscard-content"> {% endcomment %}
+        {% comment %} <h2>{{ booking.event.title }}</h2>
+        <h3>{{ booking.event.location }} | {{ booking.event.date }}</h3>
+        <p><strong>Tickets:</strong> {{ booking.number_of_tickets }}</p>
+        <p><strong>Status:</strong> {{ booking.status }}</p>
+        <p><strong>Booked at:</strong> {{ booking.booked_at }}</p> {% endcomment %}
+{% comment %}       
+      <h2 style="font-size: 1.9rem; color: #00c2ff; margin-bottom: 8px; font-weight: 700;">
+          {{ booking.event.title }}
+        </h2>
+
+        <h3 style="font-size: 1.4rem; color: #89a4eaff; margin-bottom: 12px; font-weight: 500;">
+          {{ booking.event.location }} | {{ booking.event.date }}
+        </h3>
+
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Tickets:</strong> {{ booking.number_of_tickets }}
+        </p>
+
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Status:</strong> {{ booking.status }}
+        </p>
+
+        <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+          <strong style="color: #00c2ff;">Booked at:</strong> {{ booking.booked_at }}
+        </p>
+      
+      </div>
+    </div>
+  {% empty %}
+   <p style="text-align:center; font-size: 1.2rem; color: #555; width:100%; margin-top:20px;color:red;">
+        😕 Sorry No Booking found .
+      </p>
+  {% endfor %}
+</div>
+<br> {% endcomment %}
+
+
+<center>
+  <div class="pagination">
+    {% if bookings.has_previous %}
+      <a href="?page={{ bookings.previous_page_number }}">&laquo; Prev</a>
+    {% endif %}
+
+    {% for num in bookings.paginator.page_range %}
+      {% if num == bookings.number %}
+        <strong>{{ num }}</strong>
+      {% else %}
+        <a href="?page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if bookings.has_next %}
+      <a href="?page={{ bookings.next_page_number }}">Next &raquo;</a>
+    {% endif %}
+  </div>
+</center>
+<br><br><br>
+
+{% include 'irondecine/footer.html' %}

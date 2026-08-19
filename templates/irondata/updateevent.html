@@ -1,0 +1,309 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Service</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1e1e2f;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .form-box {
+      background: #2a2a40;
+      padding: 30px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      background: #3a3a50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    img.preview {
+      display: block;
+      width: 100px;
+      height: auto;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .form-box {
+        padding: 20px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Update Event</h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label for="title">Artist Title:</label>
+      <input type="text" name="title" id="title" value="{{ updateddata.title }}" required>
+      <label for="location">Location:</label>
+  <input type="text" name="location" value="{{ updateddata.location }}" required>
+
+      <label for="description">Description:</label>
+      <textarea name="description" id="description" rows="4" required>{{ updateddata.description }}</textarea>
+
+      <label for="image">Image:</label>
+      <input type="file" name="image" id="image">
+      {% if updateddata.image %}
+        <img src="{{ updateddata.image.url }}" class="preview" alt="Service Image">
+      {% endif %}
+
+      <button type="submit">Update Event</button>
+    </form>
+  </div>
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Update Event</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1e1e2f;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .form-box {
+      background: #2a2a40;
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 24px;
+      color: #f0f0f0;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      background: #3a3a50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    input[type="checkbox"] {
+      margin-top: 10px;
+      transform: scale(1.3);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    img.preview {
+      display: block;
+      width: 100px;
+      height: auto;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .form-box {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      input,
+      textarea {
+        font-size: 14px;
+      }
+
+      button {
+        font-size: 15px;
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      button {
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Update Event</h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <label for="title">Title</label>
+      <input type="text" name="title" id="title" value="{{ event.title }}" required />
+
+      <label for="location">Location</label>
+      <input type="text" name="location" value="{{ event.location }}" required />
+
+      <label for="category">Category</label>
+      <input type="text" name="category" value="{{ event.category }}" required />
+
+      <label for="date">Date</label>
+      {% comment %} <input type="date" name="date" value="{{ event.date }}" required /> {% endcomment %}
+       <input type="date" name="date" value="{{ event.date|date:'Y-m-d' }}" required />
+      <label for="start_time">Start Time</label>
+      {% comment %} <input type="time" name="start_time" value="{{ event.start_time }}" required /> {% endcomment %}
+       <input type="time" name="start_time" value="{{ event.start_time|time:'H:i' }}" required />
+      <label for="end_time">End Time</label>
+      {% comment %} <input type="time" name="end_time" value="{{ event.end_time }}" required /> {% endcomment %}
+      <input type="time" name="end_time" value="{{ event.end_time|time:'H:i' }}" required />
+      <label for="status">Status</label>
+      <input type="text" name="status" value="{{ event.status }}" required />
+
+      <label for="capacity">Capacity</label>
+      <input type="number" name="capacity" value="{{ event.capacity }}" required />
+
+      <label for="contact_email">Contact Email</label>
+      <input type="email" name="contact_email" value="{{ event.contact_email }}" required />
+
+      <label for="is_featured">Is Featured?</label><br />
+      <input type="checkbox" name="is_featured" {% if event.is_featured %}checked{% endif %} />
+
+      <label for="description">Description</label>
+      <textarea name="description" rows="4" required>{{ event.description }}</textarea>
+       <label>Ticket Price</label>
+    <input type="number" step="0.01" name="price" value="{{ event.price }}" class="form-control">
+
+      <label for="image">Image</label>
+      <input type="file" name="image" />
+      {% if event.image %}
+        <img src="{{ event.image.url }}" class="preview" alt="Event Image" />
+      {% endif %}
+
+      <button type="submit">Update Event</button>
+    </form>
+  </div>
+</body>
+</html>

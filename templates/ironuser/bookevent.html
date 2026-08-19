@@ -1,0 +1,247 @@
+
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Start Event</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'assets/images/starevent3.png'%}"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .register-container {
+      background-color: #2a2a40;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #f8f8f8;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      background-color: #3a3a50;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #007bff;
+      background-color: #444;
+    }
+
+    .register-container button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .register-container button:hover {
+      background-color: #0056b3;
+    }
+
+    ul.messages {
+      list-style: none;
+      padding: 10px 0;
+    }
+
+    .messages li.success { color: #4caf50; }
+    .messages li.error { color: #f44336; }
+    .messages li.info { color: #ffa500; }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 30px 20px;
+      }
+    }
+    .availability {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .availability.ok { background: rgba(76, 175, 80, 0.2); color: #4caf50; }
+    .availability.warn { background: rgba(255, 165, 0, 0.2); color: #ffa500; }
+    .availability.none { background: rgba(244, 67, 54, 0.2); color: #f44336; }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <h2></h2>
+
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+
+<h2>Book: {{ event.title }}</h2>
+  <center><p><strong>Price per ticket:</strong> ₹{{ event.price }}</p></center>
+
+
+
+
+
+
+
+
+
+
+
+
+ {% if event.tickets_available > 0 %}
+      <div class="availability ok">
+        ✅ Tickets available: {{ event.tickets_available }}
+      </div>
+      <div class="availability warn">
+        ⚠️ Max 5 tickets per person
+      </div>
+    {% else %}
+      <div class="availability none">
+        ❌ This event is sold out!
+      </div>
+    {% endif %}
+
+
+
+
+
+
+
+
+
+
+
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <p><strong>Total Price:</strong> <span id="total-price">₹{{ event.price }}</span></p>
+   <div id="payment-instructions" style="display:none; margin-top:20px; padding:15px; border:1px solid #ccc; border-radius:5px;">
+        <!-- Payment instructions will appear here -->
+    </div>
+  {% comment %} <button type="submit">Confirm Booking</button> {% endcomment %}
+   <button type="submit" {% if event.tickets_available <= 0 %}disabled{% endif %}>
+        Confirm Booking
+      </button>
+</form>
+</dive>
+
+<script>
+  const ticketInput = document.getElementById('id_number_of_tickets');
+  const totalPrice = document.getElementById('total-price');
+  const pricePerTicket = {{ event.price|floatformat:2 }};
+
+   function updateTotal() {
+      let tickets = parseInt(ticketInput.value) || 1;
+      totalPrice.textContent = "₹" + (tickets * pricePerTicket).toFixed(2);
+  }
+ {% comment %} ticketInput.addEventListener("input", updateTotal); {% endcomment %}
+
+  if (ticketInput) {
+      ticketInput.addEventListener("input", updateTotal);
+    }
+
+
+
+
+
+const paymentSelect = document.getElementById('id_payment_method'); // Django form field id
+const paymentInstructions = document.getElementById('payment-instructions');
+
+{% comment %} paymentSelect.addEventListener('change', function() {
+    const method = this.value;
+    let html = '';
+    if (method === 'qr') {
+        html = `
+            <h4>💳 Pay via QR Code:</h4>
+            <img src="{% static 'assets/images/qrcode.jpg' %}" alt="QR Code" style="width:200px; height:200px;">
+        `;
+    } else if (method === 'upi') {
+        html = `
+            <h4>💳 Pay via UPI:</h4>
+            <p>UPI ID: <strong><input type="text" name="upi_id" id="id_upi_id" class="form-control" placeholder="example@upi" required style="width:300px; max-width:100%;"></strong></p>
+        `;
+    } else if (method === 'card') {
+        html = `
+            <h4>💳 Pay via Card:</h4>
+            <p> <input type="text" name="card_number" id="id_card_number" 
+                   class="form-control" 
+                   placeholder="1234 5678 9012 3456" 
+                   required 
+                   style="width:300px; max-width:100%;"></p>
+        `;
+    }
+    paymentInstructions.innerHTML = html;
+    paymentInstructions.style.display = method ? 'block' : 'none';
+}); {% endcomment %}
+
+    if (paymentSelect) {
+      paymentSelect.addEventListener('change', function() {
+          const method = this.value;
+          let html = '';
+          if (method === 'qr') {
+              html = `
+                  <h4>💳 Pay via QR Code:</h4>
+                  <img src="{% static 'assets/images/qrcode.jpg' %}" alt="QR Code" style="width:200px; height:200px;">
+              `;
+          } else if (method === 'upi') {
+              html = `
+                  <h4>💳 Pay via UPI:</h4>
+                  <p>UPI ID: <strong><input type="text" name="upi_id" id="id_upi_id" class="form-control" placeholder="example@upi" required style="width:300px; max-width:100%;"></strong></p>
+              `;
+          } else if (method === 'card') {
+              html = `
+                  <h4>💳 Pay via Card:</h4>
+                  <p> <input type="text" name="card_number" id="id_card_number" 
+                         class="form-control" 
+                         placeholder="1234 5678 9012 3456" 
+                         required 
+                         style="width:300px; max-width:100%;"></p>
+              `;
+          }
+          paymentInstructions.innerHTML = html;
+          paymentInstructions.style.display = method ? 'block' : 'none';
+      });
+    }
+</script>
+  </div>
+
+</body>
+</html>

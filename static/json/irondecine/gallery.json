@@ -1,0 +1,9 @@
+{
+  "images": [
+    { "url": "/static/image/jeel.jpg", "alt": "High-precision microscope" },
+    { "url": "/static/image/jeel.jpg", "alt": "Lab cleanroom area" },
+    { "url": "/static/image/jeel.jpg", "alt": "Chemical research station" },
+    { "url": "/static/image/jeel.jpg", "alt": "Biotech research team at work" },
+    { "url": "/static/image/jeel.jpg", "alt": "Renewable energy lab section" }
+  ]
+}

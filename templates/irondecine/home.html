@@ -1,0 +1,186 @@
+
+
+{% include "irondecine/header.html"%}
+
+
+
+{% load static %}
+
+
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Welcome to Star Events</h1>
+      <p class="subtitle">
+        We don’t just plan parties – we create unforgettable celebrations under the stars.
+
+
+      </p>
+    
+    </header>
+
+
+        <!-- Profile Cards Section -->
+  {% comment %} <section class="profile-cards">
+      {% for i in jeels%}
+  
+      <article class="profile-card">
+        <span ><img class="profile-image" src='{{i.image.url}}' alt="James Thompson" ></span>
+       
+        <h3>{{i.title}}</h3>
+        <p>{{i.description}}</p>
+      </article>
+    
+    
+      {% endfor %}
+    </section>  {% endcomment %}
+
+    <section class="profile-cards">
+  {% for i in jeels %}
+    <article class="profile-card">
+      <span>
+        <img class="profile-image" src='{{ i.image.url }}' alt="{{ i.title }}">
+      </span>
+      <h3>{{ i.title }}</h3>
+      <p>{{ i.description }}</p>
+    </article>
+  {% empty %}
+    <p style="text-align:center; font-size: 1.2rem; color: #555; width:100%; margin-top:20px;color:red;">
+        😕 No events found in this category.
+      </p>
+  {% endfor %}
+</section>
+<br>
+
+
+
+<!-- Pagination -->
+{% comment %} <center>
+  <div class="pagination">
+    {% if jeels.has_previous %}
+      <a href="?page={{ jeels.previous_page_number }}">&laquo; Prev</a>
+    {% endif %}
+
+    {% for num in jeels.paginator.page_range %}
+      {% if num == jeels.number %}
+        <strong>{{ num }}</strong>
+      {% else %}
+        <a href="?page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if jeels.has_next %}
+      <a href="?page={{ jeels.next_page_number }}">Next &raquo;</a>
+    {% endif %}
+  </div>
+</center> {% endcomment %}
+
+
+    <!-- end profile-card -->
+<br><br>
+
+
+{% comment %} 
+    <section class="features">
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">🔬</div>
+        <h3>Advanced Research</h3>
+        <p>Cutting-edge scientific studies designed to uncover innovative discoveries.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">💡</div>
+        <h3>Innovative Solutions</h3>
+        <p>Creating breakthrough technologies to solve real-world challenges effectively.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">🧪</div>
+        <h3>Lab Services</h3>
+        <p>Offering professional lab testing, analysis, and custom experimentation services.</p>
+      </article>
+    </section><br> {% endcomment %}
+
+
+     <!-- Slideshow Start -->
+    <section class="slideshow-container" aria-label="Image slideshow">
+      {% for i in eventimage %}
+      <img src='{{i.image.url}}' class="slide active" />
+      {% endfor %}
+      <button class="prev" aria-label="Previous slide">&#10094;</button>
+      <button class="next" aria-label="Next slide">&#10095;</button>
+      <div class="dots" aria-label="Slideshow navigation dots">
+        <span class="dot active" data-slide="0" tabindex="0"></span>
+        <span class="dot" data-slide="1" tabindex="0"></span>
+        <span class="dot" data-slide="2" tabindex="0"></span>
+        <span class="dot" data-slide="3" tabindex="0"></span>
+      </div>
+     
+    </section>
+    <!-- Slideshow End -->
+  <section class="profile-cards">
+{% for i in event %}
+    <div class="card">
+  <img src="{{i.image.url}}" alt="Profile Picture">
+  <div class="card-content">
+    <h2>{{i.title}}</h2>
+    <h3>{{i.location}}</h3>
+    <p>{{i.description}}</p>
+    
+    <a href="/event/" class="book-btnss">More Information</a>
+  </div>
+</div>
+
+
+    {% comment %} <div class="card">
+      
+  <img src=' {{i.image.url}}' alt="Profile Picture">
+  <div class="card-content">
+    <h2>{{i.title}}</h2>
+    <h3>{{i.location}}</h3>
+    <p>{{i.description}}</p>
+    
+    <a href="#" class="book-btnss">Book Now</a>
+  </div>
+</div>
+    <div class="card">
+  <img src="{% static 'image/irondecine/jeel.jpg' %}" alt="Profile Picture">
+  <div class="card-content">
+    <h2>name</h2>
+    <h3>party plot</h3>
+    <p>Phasellus eget enim eu lectus faucibus vestibulum.</p>
+    
+    <a href="#" class="book-btnss">Book Now</a>
+  </div>
+  
+</div> {% endcomment %}
+{% endfor %}
+</section><br>
+
+<center>
+  <div class="pagination">
+    {% if event.has_previous %}
+      <a href="?page={{ event.previous_page_number }}">&laquo; Prev</a>
+    {% endif %}
+
+    {% for num in event.paginator.page_range %}
+      {% if num == event.number %}
+        <strong>{{ num }}</strong>
+      {% else %}
+        <a href="?page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if event.has_next %}
+      <a href="?page={{ event.next_page_number }}">Next &raquo;</a>
+    {% endif %}
+  </div>
+</center>
+<br><br>
+
+  </main>
+
+
+
+
+
+  
+ {% include "irondecine/footer.html"%} 

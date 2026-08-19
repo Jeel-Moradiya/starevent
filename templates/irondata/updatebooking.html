@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Update Booking</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1e1e2f;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .form-box {
+      background: #2a2a40;
+      padding: 30px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      background: #3a3a50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 600px) {
+      .form-box {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>Update Booking</h2>
+    <form method="post">
+      {% csrf_token %}
+
+      <label>Name</label>
+      <input type="text" name="name" value="{{ booking.name }}" required>
+
+      <label>Email</label>
+      <input type="email" name="email" value="{{ booking.email }}" required>
+
+      <label>Phone</label>
+      <input type="text" name="phone" value="{{ booking.phone }}" required>
+
+      <label>Event</label>
+      <select name="event" required>
+        {% for event in events %}
+          <option value="{{ event.id }}" {% if event.id == booking.event.id %}selected{% endif %}>{{ event.title }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Number of Tickets</label>
+      <input type="number" name="number_of_tickets" min="1" value="{{ booking.number_of_tickets }}" required>
+
+      <label>Status</label>
+      <select name="status" required>
+        <option value="pending" {% if booking.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+        <option value="cancelled" {% if booking.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+      </select>
+
+      <label>Message</label>
+      <textarea name="message" rows="3">{{ booking.message }}</textarea>
+
+      <button type="submit">Update Booking</button>
+    </form>
+  </div>
+
+</body>
+</html>

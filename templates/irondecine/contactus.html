@@ -1,0 +1,163 @@
+
+{% include "irondecine\header.html"%}
+<style>
+
+.contact-form-section {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #1e1e2f;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #d3dfff;
+}
+
+.contact-form-section form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form-section label {
+  margin-top: 20px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.contact-form-section .required {
+  color: #f66565;
+  margin-left: 4px;
+}
+
+.contact-form-section input,
+.contact-form-section textarea {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  resize: vertical;
+}
+
+.contact-form-section input::placeholder,
+.contact-form-section textarea::placeholder {
+  color: #c0c9ffcc;
+}
+
+.contact-form-section input:focus,
+.contact-form-section textarea:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 2px #7180ff;
+  outline: none;
+}
+
+.contact-form-section .btn {
+  margin-top: 24px;
+  padding: 14px;
+  background-color: #4a61ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.contact-form-section .btn:hover {
+  background-color: #3548e0;
+  transform: translateY(-2px);
+}
+
+.response-message {
+  margin-top: 16px;
+  min-height: 24px;
+  font-weight: 600;
+  color: #00ffb3;
+}
+@media (max-width: 640px) {
+  .contact-form-section {
+    padding: 20px;
+  }
+
+  .contact-form-section input,
+  .contact-form-section textarea {
+    font-size: 0.95rem;
+  }
+
+  .contact-form-section .btn {
+    font-size: 0.95rem;
+  }
+}
+
+</style>
+
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Contact Star Events</h1>
+      <p class="subtitle">We’d love to hear from you — get in touch for bookings, inquiries, or event support.</p>
+    </header>
+
+    <section class="contact-form-section">
+       <form  method="POST" >
+        {% csrf_token %}
+         <label for="name">Name<span class="required">*</span></label>
+        <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+        <label for="phoneno">Phone No<span class="required">*</span></label>
+        <input type="text" id="phoneno" name="phoneno" required placeholder="+91.........." />
+
+        <label for="email">Email<span class="required">*</span></label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+
+        <label for="message">Message<span class="required">*</span></label>
+        <textarea id="message" name="massage" required rows="5" placeholder="Write your message here..."></textarea>
+
+        <br><button type="submit" class="btn">Send Message</button>
+        <p id="responseMsg" class="response-message" aria-live="polite"></p> 
+    
+
+
+
+
+        
+      {% comment %} <form method='POST'>
+       {% csrf_token %}
+            
+            {{s.as_p}}
+           <br> <button type="submit">submit</button>
+            
+        
+      {% endcomment %}
+ {% comment %} </form>
+      <form>
+   <label for="message">Search<span class="required"></span></label>
+        <input type="text"  name="search"  placeholder="Search......" />
+
+        <br><button type="submit" class="btn">Search</button>
+        <p id="responseMsg" class="response-message" aria-live="polite"></p> 
+    
+
+</form> {% endcomment %}
+    </section>
+  </main>
+
+
+
+{% comment %} {% if message_sent %}
+<script>
+    alert("Your message is sent successfully.");
+    document.querySelector("form").reset();  // Reset the form
+</script>
+{% endif %} {% endcomment %}
+
+
+
+
+ 
+ {% include "irondecine\footer.html"%}
+ 

@@ -1,0 +1,258 @@
+ {% load static%}
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login</title> 
+   <link rel="shortcut icon" href="{% static 'assets/images/starevent3.png'%}" />
+  {% comment %} {% include "irondecine/header.html"%} {% endcomment %}
+  <style>
+ {% comment %} body {
+      margin: 0;
+      padding: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    } 
+
+    .register-container {
+      background-color: #2a2a40;
+      padding: 56px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f8f8f8;
+    }
+
+    .register-container label {
+      display: block;
+      text-align: left;
+      padding-left:10px;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .register-container input {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: #3a3a50;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .register-container input:focus {
+      outline: none;
+      border-color: #007bff;
+      background-color: #444;
+    }
+
+    .register-container button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .register-container button:hover {
+      background-color: #0056b3;
+    }
+
+    .register-container .login-link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .register-container .login-link a {
+      color: #00aaff;
+      text-decoration: none;
+    }
+
+    .register-container .login-link a:hover {
+      text-decoration: underline;
+    }
+    ul.messages {
+    list-style: none;
+    padding: 10px;
+}
+.messages li.success {
+    color: green;
+}
+.messages li.error {
+    color: red;
+}
+.messages li.info {
+    color:red;
+} {% endcomment %}
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .register-container {
+      background-color: #2a2a40;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f8f8f8;
+    }
+
+    .register-container label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      text-align: left;
+      padding-left: 5px;
+    }
+
+    .register-container input {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: #3a3a50;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .register-container input:focus {
+      outline: none;
+      border-color: #007bff;
+      background-color: #444;
+    }
+
+    .register-container button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .register-container button:hover {
+      background-color: #0056b3;
+    }
+
+    .register-container .login-link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .register-container .login-link a {
+      color: #00aaff;
+      text-decoration: none;
+    }
+
+    .register-container .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    ul.messages {
+      list-style: none;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .messages li.success {
+      color: green;
+    }
+
+    .messages li.error {
+      color: red;
+    }
+
+    .messages li.info {
+      color: orange;
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+ </head>
+<body> 
+<center>
+<br><br><br><br>
+  <div class="register-container">
+    <h2>Admin Login</h2>
+    <center>
+{% if messages %}
+   <div class="alert alert-danger" role="alert">
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+</center>
+    <form action="{% url 'adminlogin' %}" method="POST">
+      {% csrf_token %} 
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+
+   
+
+      <label for="password1">Password</label>
+      <input type="password" id="password1" name="password1" required>
+
+     
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="login-link">
+      Don't have an account?  <a href="/adminregister/">Register here</a>
+    </div>
+  </div> <br><br><br></center>
+{% comment %} {% include "irondecine/footer.html"%} {% endcomment %}
+ </body>
+</html> 

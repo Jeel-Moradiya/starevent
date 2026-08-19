@@ -1,0 +1,295 @@
+{% include "irondecine/header.html" %}
+{% load static %}
+
+<style>
+  .scroll-x {
+  display: flex;            /* arrange items in a row */
+  gap: 20px;                /* space between cards */
+  overflow-x: auto;         /* enable horizontal scrolling */
+  padding: 10px;
+  scrollbar-width: thin;    /* Firefox scrollbar */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on mobile */
+  scroll-behavior: smooth;  /* smooth scroll in browsers */
+}
+
+.scroll-x::-webkit-scrollbar {
+  height: 8px;              /* scrollbar height */
+}
+
+.scroll-x::-webkit-scrollbar-thumb {
+  background: #00c2ff;
+  border-radius: 4px;
+}
+
+.eventscard {
+  flex: 0 0 300px;          /* fixed card width */
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.eventscard img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.eventscard-content {
+  padding: 10px;
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .eventscard {
+    flex: 0 0 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .eventscard {
+    flex: 0 0 180px;
+  }
+}
+ .btn-book {
+    background: #007bff;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .btn-book:hover { background: #0056b3; }
+
+  .availability {
+    font-weight: bold;
+    margin: 5px 0;
+  }
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+/* Messages */
+.messages { margin: 20px 0; }
+.custom-alert {
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.custom-alert.success { background: #4caf50; color: #fff; }
+.custom-alert.error { background: #f44336; color: #fff; }
+
+/* Filter section */
+.filter-section { text-align: center; margin: 30px 0; }
+
+</style>
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+<main class="container">
+<center>
+{% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="custom-alert {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+<main class="container">
+
+  <section class="filter-section">
+  <form method="get" style="text-align:center; margin: 30px 0;">
+    <label>Filter by:</label>
+    <select name="category" onchange="this.form.submit()" style="margin-right:10px;">
+      <option value="">All Categories</option>
+      {% for key, value in events.paginator.object_list.model.CATEGORY_CHOICES %}
+        <option value="{{ key }}" {% if selected_category == key %}selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ selected_date }}" onchange="this.form.submit()"/>
+  </form>
+</section>
+
+
+
+  <h2 style="text-align:center; margin-top: 40px;">Upcoming Events</h2><br>
+  <section class="profile-eventscards">
+    {% for i in events %}
+      <div class="eventscard">
+        {% comment %} <img src="{{ i.image.url }}" alt="{{ i.title }}"> {% endcomment %}
+          {% if i.image %}
+          <img src="{{ i.image.url }}" alt="{{ i.title }}">
+        {% endif %}
+        <div class="eventscard-content">
+          <h1>{{ i.title }}</h1>
+          <h3>{{ i.location }} | {{ i.date }}</h3>
+          <p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+  <strong style="color: #00c2ff;">Time:</strong> {{ i.start_time }} - {{ i.end_time }}
+</p>
+<p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+  <strong style="color: #00c2ff;">Category:</strong> {{ i.get_category_display }}
+</p>
+<p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+  <strong style="color: #00c2ff;">Status:</strong> {{ i.status }}
+</p>
+<p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+  <strong style="color: #00c2ff;">Featured:</strong> {% if i.is_featured %}✅{% else %}❌{% endif %}
+</p>
+
+<p style="color: #f0f0f0; font-size: 1rem; margin: 6px 0;">
+  <strong style="color: #00c2ff;">Price per ticket:</strong> {{ i.price }}
+</p> 
+
+
+
+
+
+
+
+
+
+
+          <!-- ✅ Tickets info -->
+          <p class="availability"><strong style="color: #00c2ff;">Total Tickets:</strong> {{ i.capacity }}</p>
+          <p class="availability"><strong style="color: #00c2ff;">Sold Tickets:</strong> {{ i.tickets_booked }}</p>
+          <p class="availability"><strong style="color: #00c2ff;">Available Tickets:</strong> {{ i.tickets_available }}</p>
+
+          {% if i.tickets_available <= 0 %}
+            <p style="color:red; font-weight:bold;">🚫 Sold Out!</p>
+          {% endif %}
+<p style="color: #e3b09eff; font-size: 0.99rem; margin: 8px 0;">
+ <strong><h2> {{ i.description|truncatewords:25 }}</h2></strong>
+</p>
+          <!-- ✅ Book Now button -->
+          <center>
+            {% if i.tickets_available > 0 %}
+              <a href="/register/{{ i.id }}/" class="btn-book">Book Now</a>
+            {% else %}
+              <button disabled style="background: gray; color:white; padding:8px 15px; border:none; border-radius:5px;">Sold Out</button>
+            {% endif %}
+          </center>
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} <p><strong>Price per ticket:</strong> ₹{{ event.price }}</p> {% endcomment %}
+
+
+          {% comment %} <p><strong>Time:</strong> {{ i.start_time }} - {{ i.end_time }}</p>
+          <p><strong>Category:</strong> {{ i.get_category_display }}</p>
+          <p><strong>Status:</strong> {{ i.status }}</p>
+          <p><strong>Featured:</strong> {% if i.is_featured %}✅{% else %}❌{% endif %}</p>
+          <p>{{ i.description|truncatewords:25 }}</p> {% endcomment %}
+          {% comment %} <center><a href="/register/{{ i.id }}/" class="btn-book">Book Now</a></center> {% endcomment %}
+        </div>
+      </div>
+    {% empty %}
+      <p style="text-align:center; font-size: 1.2rem; color: #555; width:100%; margin-top:20px;color:red;">
+        😕 No events found in this category.
+      </p>
+    {% endfor %}
+  </section>
+
+  <div style="text-align:center;">
+    <div class="pagination">
+      {% if events.has_previous %}
+        <a href="?{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_date %}date={{ selected_date }}&{% endif %}page={{ events.previous_page_number }}">Previous</a>
+      {% endif %}
+      {% for num in events.paginator.page_range %}
+        {% if events.number == num %}
+          <strong>{{ num }}</strong>
+        {% else %}
+          <a href="?{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_date %}date={{ selected_date }}&{% endif %}page={{ num }}">{{ num }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if events.has_next %}
+        <a href="?{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_date %}date={{ selected_date }}&{% endif %}page={{ events.next_page_number }}">Next</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% comment %} <h2 style="text-align:center; margin-top: 60px;">Legacy Events</h2><br>
+  <section class="profile-eventscards">
+    {% for e in event %}
+      <div class="eventscard">
+        <img src="{{ e.image.url }}" alt="{{ e.title }}">
+        <div class="eventscard-content">
+          <h2>{{ e.title }}</h2>
+          <h3>{{ e.location }}</h3>
+          <p>{{ e.description|truncatewords:20 }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </section> {% endcomment %}
+  <h2 style="text-align:center; margin-top: 60px;">Legacy Events</h2><br>
+
+<section class="legacy-events scroll-x">
+  {% for e in event %}
+    <div class="eventscard">
+      <img src="{{ e.image.url }}" alt="{{ e.title }}">
+      <div class="eventscard-content">
+        <h2>{{ e.title }}</h2>
+        <h3>{{ e.location }}</h3>
+
+
+      <!-- Tickets info -->
+          <p class="availability"><strong>Total Tickets:</strong> {{ e.capacity }}</p>
+          <p class="availability"><strong>Sold Tickets:</strong> {{ e.tickets_booked }}</p>
+          <p class="availability"><strong>Available Tickets:</strong> {{ e.tickets_available }}</p>
+
+          {% if e.tickets_available <= 0 %}
+            <p style="color:red; font-weight:bold;">🚫 Sold Out!</p>
+          {% endif %}
+
+
+
+
+
+
+
+
+
+
+
+        <p>{{ e.description|truncatewords:20 }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+</main>
+
+</center>
+</main>
+<br>
+
+{% include "irondecine/footer.html" %}
